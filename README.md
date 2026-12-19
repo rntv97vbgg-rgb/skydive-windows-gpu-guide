@@ -1,10 +1,12 @@
-# Skydive on Windows — "Couldn't load saved tasks" and "Couldn't connect to Skydive"
+# ChatGPT Skydive Windows Fix Guide — Can't connect or load saved tasks?
 
 [English](#english) · [中文](#中文) · [English-only Markdown](Skydive-Windows-EN.md) · [Codex skill](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows) · [Ask a public question][ask-en] · [公开提问][ask-zh]
 
 ## English
 
 **I saw both errors on the same laptop, one after the other.** When saved tasks finally loaded, I still couldn't get Skydive to control the computer. The wording next to **Retry** told me which problem I was testing.
+
+**ChatGPT Skydive not working on Windows?** If chat works but Skydive cannot control your computer, start with the message next to **Retry**. You don't need to know which graphics card you have.
 
 ### Check the message beside Retry
 
@@ -87,6 +89,20 @@ Proceed only if all GPU conditions above hold. In the current user's DirectX Use
 Verify the write and give me retest and rollback steps for after restart. Leave the Notepad test to me.
 ```
 
+### FAQ
+
+**Why does Skydive say “Couldn't connect to Skydive” when ChatGPT works?**
+
+Chat and computer control can fail independently. For a quick check, ask Skydive to open Notepad and type four digits without saving. If it only replies in chat, the control test hasn't passed. A connection error alone doesn't identify the cause.
+
+**What if the Skydive Windows connection failed after an update?**
+
+Record the app version and the exact message. If the task list opens but sending a command fails, use the connection checks above. If saved tasks won't load, start with section 1 and leave graphics settings alone.
+
+**Is this a Windows 11 fix?**
+
+I tested Windows 10. On Windows 11, use the read-only checks first and compare your setup before considering changes. I haven't verified the workaround there.
+
 ### What I tested
 
 Windows 10 build 19045, Ryzen 9 5900HX with AMD Radeon graphics, RTX 3060 Laptop GPU and the built-in panel.
@@ -103,6 +119,10 @@ To share results, include only your OS and app versions, display setup, observed
 This is my first open-source project on GitHub. If you tried the check, a short report of what worked or failed will help others decide whether it fits their setup.
 
 ## 中文
+
+### Windows 版 ChatGPT 能聊天，Skydive 却无法控制电脑？
+
+遇到连接失败、连不上 Skydive 或任务加载失败，先看重试按钮旁的提示。不用先弄清电脑有几块显卡。
 
 **我的电脑先后出现了两种报错。** 任务列表恢复后，提交控制指令又报错了。排查时先看 **Retry** 左边的英文。
 
@@ -161,6 +181,20 @@ This is my first open-source project on GitHub. If you tried the check, a short 
 只有上述显卡条件全部符合才继续。针对当前用户的 DirectX UserGpuPreferences，备份该 ID 对应项的存在状态、类型和完整原值，保存到本机并回读。保留其他字段，仅把该项的 GpuPreference 设为 1。不要覆盖未知格式，不改其他应用。若原来无此值，撤销时仅删除本次新增值。发生冲突、备份失败、包身份不明或权限不足就停止。
 写入后核对结果，告诉我重开后的复测和恢复步骤。不要替我做记事本验收。
 ```
+
+### 常见问题
+
+**聊天正常，怎么确认 Skydive 真的能操作电脑？**
+
+让它打开记事本，输入自己选的四个数字，不保存。要看到它自己打开窗口、打出数字。只在聊天框里回复，不能算通过。
+
+**更新后还是连不上怎么办？**
+
+记下版本和完整报错。任务列表能打开，发指令才失败，按第二种情况查。任务列表都加载不出来，先看第一种，别急着改显卡设置。
+
+**Windows 11 能用这个方法吗？**
+
+我实测的是 Windows 10。Windows 11 可以先做只读检查，确认环境是否匹配。我还没有在 Windows 11 上验证这套办法。
 
 ### 我的对照结果
 
