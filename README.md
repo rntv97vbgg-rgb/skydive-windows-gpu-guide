@@ -19,6 +19,19 @@
 
 **First try the latest available app update, reopen the app and click Retry.** The [reporter of #69243](https://github.com/openai/codex/issues/69243#issuecomment-7867760396) restored their original permissions before testing `26.1215.5372.0` and could load tasks on that build. I haven't repeated that rollback on my own machine.
 
+**Still seeing `Couldn't load saved tasks`?** Open Codex on the affected Windows PC, start a new chat and paste the entire block below. No skill installation is needed. If the message changed to `Couldn't connect to Skydive`, skip to section 2.
+
+```text
+Skydive on Windows says "Couldn't load saved tasks". Please do a read-only check.
+Locate the task storage folder using local evidence. If you cannot verify the location or lack access, stop and tell me what you couldn't check.
+Inspect only the permissions on that folder and its parent folders. Does Everyone have Full control? If so, where does it come from?
+Don't open tasks, change permissions, delete files or request elevation.
+Explain the result in plain English, hide my username and suggest one safe next step. Stop there.
+```
+
+**How to read the result:** If Codex finds no match or can't check, leave permissions alone. A match is only a clue. Ask an administrator to verify it and back up the original permissions before considering changes.
+
+**What happened on my laptop**  
 On my earlier build, an `Everyone` entry granted **Full control** along the path to Skydive's task storage. After backing up the original permissions, I reduced that existing entry to **Modify** on five directories along that path and kept access for my account, SYSTEM and Administrators. I clicked **Retry** and the saved-tasks warning disappeared. I didn't delete the database. Don't add an Everyone entry or grant Modify to reproduce this.
 
 That was specific to my Windows profile. If updating doesn't help, ask an administrator to inspect the effective permissions and inheritance first. The presence of `Everyone` alone proves nothing. Don't reset profile permissions, apply recursive changes or delete task data. **If this is your only error, stop here.** The GPU test and Codex skill below address the second error.
@@ -136,6 +149,20 @@ This is my first open-source project on GitHub. If you tried the check, a short 
 ### 第一个问题，已保存的任务加载失败
 
 **建议先检查更新，完全退出重开后点 Retry。** [#69243 的报告者](https://github.com/openai/codex/issues/69243#issuecomment-7867760396) 在恢复原权限后测试了 `26.1215.5372.0`，任务可以正常加载。我自己的电脑没有做这项权限回退测试。
+
+**还是提示 `Couldn't load saved tasks`？** 在出问题的电脑上打开 Codex，新建对话，复制下面整段发过去。不用安装 Skill。如果报错已经变成 `Couldn't connect to Skydive`，直接看第二个问题。
+
+```text
+我的 Windows 版 Skydive 提示 Couldn't load saved tasks。请帮我只读检查。
+先根据本机信息确认 Skydive 把任务存在哪个文件夹。找不到或没有权限查看就停下，告诉我哪一步没查到。
+只检查这个文件夹和上级文件夹的权限。看看 Everyone（所有人）有没有“完全控制”权限，如果有，是从哪里继承的？
+不要打开任务内容，不要改权限、删文件或申请管理员权限。
+请用大白话说明结果，隐藏我的用户名，只建议一个安全的下一步，然后停下。
+```
+
+**怎么看结果？** 没查到或无法确认，就保持原样。查到了也只能算一条线索，先请管理员核实。确实需要调整时，先备份原权限。
+
+**我这台电脑当时怎么处理的？** 下面的“修改”是 Windows 里一种权限的名称。你不用去找一个叫“修改”的按钮。
 
 我当时使用的旧版本中，通往 Skydive 任务库的目录上有一条 `Everyone`（所有人）完全控制权限。我先备份原权限，再只在这条路径的五级目录上把已有的这项权限从“完全控制”收紧到“修改”，保留本人、SYSTEM 和管理员的访问权限。点 **Retry** 后，任务加载报错消失了，任务数据库也保留了下来。请勿为了复现而新增 Everyone 或授予修改权限。
 
