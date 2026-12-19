@@ -15,6 +15,19 @@
 
 **First try the latest available app update, reopen the app and click Retry.** The [reporter of #69243](https://github.com/openai/codex/issues/69243#issuecomment-7867760396) restored their original permissions before testing `26.1215.5372.0` and could load tasks on that build. I haven't repeated that rollback on my own machine.
 
+**Still seeing `Couldn't load saved tasks`?** Open Codex on the affected Windows PC, start a new chat and paste the entire block below. No skill installation is needed. If the message changed to `Couldn't connect to Skydive`, skip to section 2.
+
+```text
+Skydive on Windows says "Couldn't load saved tasks". Please do a read-only check.
+Locate the task storage folder using local evidence. If you cannot verify the location or lack access, stop and tell me what you couldn't check.
+Inspect only the permissions on that folder and its parent folders. Does Everyone have Full control? If so, where does it come from?
+Don't open tasks, change permissions, delete files or request elevation.
+Explain the result in plain English, hide my username and suggest one safe next step. Stop there.
+```
+
+**How to read the result:** If Codex finds no match or can't check, leave permissions alone. A match is only a clue. Ask an administrator to verify it and back up the original permissions before considering changes.
+
+**What happened on my laptop**  
 On my earlier build, an `Everyone` entry granted **Full control** along the path to Skydive's task storage. After backing up the original permissions, I reduced that existing entry to **Modify** on five directories along that path and kept access for my account, SYSTEM and Administrators. I clicked **Retry** and the saved-tasks warning disappeared. I didn't delete the database. Don't add an Everyone entry or grant Modify to reproduce this.
 
 That was specific to my Windows profile. If updating doesn't help, ask an administrator to inspect the effective permissions and inheritance first. The presence of `Everyone` alone proves nothing. Don't reset profile permissions, apply recursive changes or delete task data. **If this is your only error, stop here.** The GPU test and Codex skill below address the second error.
