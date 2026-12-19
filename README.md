@@ -1,6 +1,6 @@
 # Windows 版 Skydive 连不上？ / Skydive on Windows
 
-[中文](#中文) · [English](#english)
+[中文](#中文) · [English](#english) · [公开提问][ask-zh] · [Ask a public question][ask-en]
 
 > `Couldn't connect to Skydive` · Windows 10/11 · 笔记本内屏 / Built-in laptop display  
 > 个人实测，非官方指南。Independent community guide.
@@ -137,7 +137,11 @@ Thanks to both community contributors. The Microsoft reference explains one desk
 
 [单文件 Gist / Single-file Gist](https://gist.github.com/rntv97vbgg-rgb/a141a3aa9eb3c8c426089a0181a96b58)
 
-## 可选指导 / Optional help
+## 公开提问与可选指导 / Questions and optional help
+
+**[在我的仓库免费提问][ask-zh]**　告诉我报错原文和卡在哪一步。提交后，回到同一条 Issue 查看回复。提问内容对所有人公开，请勿留下联系方式、账号信息、原始日志或未打码截图。提问不产生费用。
+
+**[Ask a free question in this repository][ask-en]**　Share the error message and the step where you got stuck. Check the same issue for replies. Everything you post is public. Please leave out contact details, account information, raw logs and unredacted screenshots. Opening an issue is free.
 
 指南、检查指令和恢复步骤全部免费。如果你已经照着检查过，仍不确定该选哪块显卡，或者改完后依旧连不上，我可以陪你核对结果。
 
@@ -146,6 +150,9 @@ Thanks to both community contributors. The Microsoft reference explains one desk
 The guide, checks and rollback steps are free. If you’ve tried the checks and still aren’t sure which GPU to choose, or Skydive still won’t connect, I can review the results with you.
 
 **One-on-one text support · US$9.90 per session** (one Windows PC, up to 20 minutes). We’ll check whether this workaround fits your setup. If it does, we’ll test it with Notepad and restore your original settings if it doesn’t help. You stay in control. I won’t ask for passwords, verification codes or remote access. The fee covers my time. I can’t guarantee a fix.
+
+[ask-zh]: https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/issues/new?title=%5BWindows%5D%20Skydive%20%E6%8E%92%E6%9F%A5%E6%B1%82%E5%8A%A9&body=%E8%BF%99%E6%98%AF%E5%85%AC%E5%BC%80%E8%AE%A8%E8%AE%BA%E3%80%82%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%82%AE%E7%AE%B1%E3%80%81%E5%AF%86%E7%A0%81%E3%80%81%E9%AA%8C%E8%AF%81%E7%A0%81%E3%80%81%E8%AE%BE%E5%A4%87%E8%AF%86%E5%88%AB%E7%A0%81%EF%BC%8C%E6%88%96%E4%B8%8A%E4%BC%A0%E5%8E%9F%E5%A7%8B%E6%97%A5%E5%BF%97%E3%80%81%E6%9C%AA%E6%89%93%E7%A0%81%E6%88%AA%E5%9B%BE%E3%80%82%0A%0A-%20%E6%8A%A5%E9%94%99%E5%8E%9F%E6%96%87%EF%BC%88%E4%BB%85%E4%B8%80%E8%A1%8C%EF%BC%89%0A-%20Windows%20%E5%92%8C%E5%BA%94%E7%94%A8%E7%89%88%E6%9C%AC%EF%BC%88%E4%B8%8D%E7%A1%AE%E5%AE%9A%E5%8F%AF%E4%BB%A5%E8%B7%B3%E8%BF%87%EF%BC%89%0A-%20%E5%86%85%E5%B1%8F%E8%BF%98%E6%98%AF%E5%A4%96%E6%8E%A5%E5%B1%8F%0A-%20%E8%AF%95%E5%88%B0%E4%BA%86%E5%93%AA%E4%B8%80%E6%AD%A5%EF%BC%8C%E9%81%87%E5%88%B0%E4%BA%86%E4%BB%80%E4%B9%88%E6%83%85%E5%86%B5%0A
+[ask-en]: https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/issues/new?title=%5BWindows%5D%20Skydive%20troubleshooting%20question&body=This%20issue%20is%20public.%20Do%20not%20share%20email%20addresses%2C%20passwords%2C%20verification%20codes%2C%20device%20IDs%2C%20raw%20logs%20or%20unredacted%20screenshots.%0A%0A-%20Error%20message%20(one%20line%20only)%0A-%20Windows%20and%20app%20versions%20(if%20known)%0A-%20Built-in%20or%20external%20display%0A-%20Which%20step%20did%20you%20try%2C%20and%20what%20happened%3F%0A
 
 ## 许可 / License
 
