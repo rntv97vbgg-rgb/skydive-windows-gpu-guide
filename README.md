@@ -139,9 +139,13 @@ Thanks to both community contributors. The Microsoft reference explains one desk
 
 ## 可选指导 / Optional help
 
-技术方案、检查指令和恢复方法全部免费。如果你看完仍不确定下一步怎么做，我也提供 **人民币 2.99 元的一对一文字指导**，陪你按步骤核对这次排查。你自己操作，无需提供账号、密码、验证码或远程控制权。费用仅针对我的指导时间，不保证特定结果。
+指南、检查指令和恢复步骤全部免费。如果你已经照着检查过，仍不确定该选哪块显卡，或者改完后依旧连不上，我可以陪你核对结果。
 
-The full guide, prompts and rollback instructions are free. If you get stuck, I also offer an optional **CNY 2.99 one-on-one text walkthrough** for this check. You stay in control of your computer. No passwords, verification codes or remote access are needed. The fee covers my time, with no guarantee of a particular outcome.
+**一对一文字指导 · US$9.90 / 次**（一台 Windows 电脑，最多 20 分钟）。我们一起判断这个方法是否适用。适用就用记事本测试，没效果就按备份恢复原设置。你全程自己操作，无需提供密码、验证码或远程控制权。费用仅包含本次指导，不保证修复。
+
+The guide, checks and rollback steps are free. If you’ve tried the checks and still aren’t sure which GPU to choose, or Skydive still won’t connect, I can review the results with you.
+
+**One-on-one text support · US$9.90 per session** (one Windows PC, up to 20 minutes). We’ll check whether this workaround fits your setup. If it does, we’ll test it with Notepad and restore your original settings if it doesn’t help. You stay in control. I won’t ask for passwords, verification codes or remote access. The fee covers my time. I can’t guarantee a fix.
 
 ## 许可 / License
 
