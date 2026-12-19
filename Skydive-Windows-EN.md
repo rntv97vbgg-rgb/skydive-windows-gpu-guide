@@ -1,0 +1,98 @@
+# "Couldn't connect to Skydive" on Windows? Check your laptop's GPU
+
+[Project home](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide) · [Ask a public question](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/issues/new) · [Codex skill](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows)
+
+**Chat works, but Skydive fails the moment you ask it to control your PC?** On my laptop, the built-in screen used AMD graphics while Skydive ran on NVIDIA. After I changed the app graphics preferences, Skydive opened Notepad and typed `7359`. Switching back to the defaults brought the error back.
+
+**Before changing anything**, try the Notepad task on your current version. If it works, stop here. This is a free community workaround for one Windows laptop setup. Other failures can look identical.
+
+### Start here
+
+- **Have Codex?** Paste the [read-only check](#1-check-without-changing-settings) below. No installation needed.
+- **Prefer to do it yourself?** Start with the [error message](#check-the-message-beside-retry). The test includes rollback steps.
+- **Want to reuse the check?** Review the [English Codex skill](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows) and use the two prompts below.
+
+### Use the Codex skill
+
+In Codex, ask the built-in installer to install the skill from this repository.
+
+```text
+$skill-installer Install the skill from https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows
+```
+
+If the skill doesn't appear, restart Codex. Then ask it to check your own Windows laptop.
+
+```text
+$skydive-windows Check why Skydive won't connect. Start read-only. Show me which GPU drives the internal screen and which one Skydive uses. Ask before changing anything.
+```
+
+The skill contains instructions and a suggested prompt. It can guide you through a reversible test. It has no installer executable and needs no account credentials for diagnosis. [How Codex discovers skills](https://developers.openai.com/codex/skills/)
+
+### Check the message beside Retry
+
+| Message | What to do |
+| --- | --- |
+| `Couldn't connect to Skydive` | If it occurs when submitting a task on Windows, check the GPU assignment below. Other causes are possible. |
+| `Couldn't load saved tasks` | Retry once. If the message persists, stop here. Leave the task database and folder permissions alone. |
+
+This guide assumes an available Skydive feature, remaining usage allowance and a single built-in display. It doesn't cover external or virtual displays, multiple monitors or remote desktop sessions. Leave your displays and drivers enabled.
+
+### 1. Check without changing settings
+
+Search Windows Settings for **Advanced display** and identify the GPU connected to your internal panel. In Task Manager, show the **GPU engine** column under **Details**. While submitting a task, check `Skydive.exe` and the ChatGPT graphics processes. Map the GPU numbers to names on the **Performance** tab. An empty reading while a process is idle is inconclusive.
+
+If you use Codex with access to your own PC, you can paste this prompt.
+
+```text
+Skydive shows "Couldn't connect to Skydive" after I submit a task on Windows. Start with a read-only check.
+1. Verify the app version, packaged app ID and active display layout.
+2. While I reproduce the error, identify the built-in display's GPU, the GPU Windows labels Power saving, and the GPUs actually used by Skydive.exe and ChatGPT's graphics processes. Distinguish runtime evidence from preferences.
+3. Compare the preferences for the Skydive.exe path and the packaged app ID. GPU numbers, memory usage or saved preferences alone are insufficient.
+4. Report the evidence, unknowns, smallest reversible change and exact rollback steps. Stop for confirmation before changing anything.
+Do not open task or chat content, read credentials, download scripts, upload logs, end processes, or change networking, permissions, drivers or displays.
+```
+
+### 2. Test one change at a time
+
+Proceed only if the built-in display runs on the integrated GPU, Skydive actually runs on the discrete GPU, and **Power saving** identifies that same integrated GPU. Stop if the adapters already match, you can't confirm them, or you can't restore the previous configuration.
+
+1. **Save your work.** Record the app version and the exact prior preference for each app you plan to test, including whether a custom preference existed.
+2. **Try Skydive alone first.** Search Windows Settings for **Graphics settings**. If you can select Skydive separately, open **Options**, select the GPU driving the built-in display and save.
+3. **Check the app identity.** A Store app can have different preferences for the executable path and packaged app ID. Mine was `OpenAI.Codex_2p2nqsd0c76g0!Skydive`. If only the executable is listed, or the runtime GPU did not change, verify your local package manifest before proceeding.
+4. **Reopen and verify.** Fully quit the affected apps, including tray instances, then reopen ChatGPT and launch Skydive. Check the runtime GPU again. Hide private windows and give **Skydive itself** the task “Open Notepad, type 7359, and don't save.” Only count success if Skydive performs the task.
+5. **Roll back** if the test fails or you don't want to keep the change. Restore each previous setting. Remove only entries you created. If the package was updated or someone else changed a value, stop and check first. Reopen and verify. The system default might differ from your original setting.
+
+If the UI only lists the executable, this optional second prompt asks Codex for a targeted plan.
+
+```text
+Verify the actual Skydive packaged app ID in the current user's installed package manifest. Show a plan to back up, change, retest and restore only that ID. Wait for my explicit approval before writing.
+Proceed only if all GPU conditions above hold. In the current user's DirectX UserGpuPreferences, back up that value's existence, type and full original data locally and verify the backup. Preserve unrelated fields. Set only GpuPreference to 1 for that ID. Do not overwrite unknown formats or change other apps. If no value existed, remove only the new value on rollback. Stop on conflicts, backup failure, uncertain package identity or insufficient permissions.
+Verify the write and give me retest and rollback steps for after restart. Leave the Notepad test to me.
+```
+
+### What I tested
+
+Windows 10 build 19045, Ryzen 9 5900HX with AMD Radeon graphics, RTX 3060 Laptop GPU and the built-in panel.
+
+| Client package | Result on the same laptop |
+| --- | --- |
+| `26.1215.4371.0` | Changing the Skydive.exe preference alone didn't help. Control worked after I changed several app preferences and reopened the apps. |
+| `26.1215.5372.0` | The adjusted configuration passed the Notepad test. Returning to default GPU selection reproduced the connection error. |
+
+I changed both executable preferences, the package family preference and both app ID preferences together. I didn't isolate each of the five entries. Other users reported success with the Skydive app ID alone, which is why I suggest testing that smaller change first. The experiment doesn't identify the exact stage that failed inside Skydive.
+
+To share results, include only your OS and app versions, display setup, observed GPU changes and Notepad outcome. Omit account details, full paths, chat history and raw logs.
+
+This is my first open-source project on GitHub. If you tried the check, a short report of what worked or failed will help others decide whether it fits their setup.
+
+## References
+
+- [Intel UHD + GTX 1660 Ti · Windows 10](https://github.com/openai/codex/issues/68518#issuecomment-7866106106)
+- [AMD Radeon + RTX 3070 · Windows 11](https://github.com/openai/codex/issues/69354#issuecomment-7866311007)
+- [Microsoft Learn · IDXGIOutput1::DuplicateOutput](https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutput1-duplicateoutput)
+
+Thanks to both community contributors. The Microsoft reference explains one desktop capture API's adapter requirement. It doesn't establish which API Skydive used during the failure.
+
+## License
+
+The original guide and prompts are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit the author, link the license and indicate changes. Linked material belongs to its respective authors.

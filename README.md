@@ -1,13 +1,35 @@
-# Skydive on Windows / Windows 版 Skydive 连不上？
+# "Couldn't connect to Skydive" on Windows? Check your laptop's GPU
 
-[English](#english) · [中文](#中文) · [Ask a public question][ask-en] · [公开提问][ask-zh]
-
-> `Couldn't connect to Skydive` · Windows 10/11 · Built-in laptop display / 笔记本内屏  
-> Independent community guide. 个人实测，非官方指南。
+[English](#english) · [中文](#中文) · [English-only Markdown](Skydive-Windows-EN.md) · [Codex skill](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows) · [Ask a public question][ask-en] · [公开提问][ask-zh]
 
 ## English
 
-**This is my first open-source project on GitHub.** Chat worked on my laptop, but as soon as I asked Skydive to control it, I got `Couldn't connect to Skydive`. My AMD integrated GPU drove the built-in screen while Skydive ran on the NVIDIA GPU. Changing the preference for `Skydive.exe` alone didn't help. After I aligned several ChatGPT and Skydive graphics preferences with the display GPU and reopened both apps, Skydive could open Notepad and type `7359`.
+**Chat works, but Skydive fails the moment you ask it to control your PC?** On my laptop, the built-in screen used AMD graphics while Skydive ran on NVIDIA. After I changed the app graphics preferences, Skydive opened Notepad and typed `7359`. Switching back to the defaults brought the error back.
+
+**Before changing anything**, try the Notepad task on your current version. If it works, stop here. This is a free community workaround for one Windows laptop setup. Other failures can look identical.
+
+### Start here
+
+- **Have Codex?** Paste the [read-only check](#1-check-without-changing-settings) below. No installation needed.
+- **Prefer to do it yourself?** Start with the [error message](#check-the-message-beside-retry). The test includes rollback steps.
+- **Want to reuse the check?** Review the [English Codex skill](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows) and use the two prompts below.
+- **Still stuck after the free check?** [Ask a public question][ask-en] for free. Optional one-on-one text guidance is US$9.90 for one Windows PC, up to 20 minutes. Please keep personal and payment details out of public issues.
+
+### Use the Codex skill
+
+In Codex, ask the built-in installer to install the skill from this repository.
+
+```text
+$skill-installer Install the skill from https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows
+```
+
+If the skill doesn't appear, restart Codex. Then ask it to check your own Windows laptop.
+
+```text
+$skydive-windows Check why Skydive won't connect. Start read-only. Show me which GPU drives the internal screen and which one Skydive uses. Ask before changing anything.
+```
+
+The skill contains instructions and a suggested prompt. It can guide you through a reversible test. It has no installer executable and needs no account credentials for diagnosis. [How Codex discovers skills](https://developers.openai.com/codex/skills/)
 
 ### Check the message beside Retry
 
@@ -63,6 +85,8 @@ Windows 10 build 19045, Ryzen 9 5900HX with AMD Radeon graphics, RTX 3060 Laptop
 I changed both executable preferences, the package family preference and both app ID preferences together. I didn't isolate each of the five entries. Other users reported success with the Skydive app ID alone, which is why I suggest testing that smaller change first. The experiment doesn't identify the exact stage that failed inside Skydive.
 
 To share results, include only your OS and app versions, display setup, observed GPU changes and Notepad outcome. Omit account details, full paths, chat history and raw logs.
+
+This is my first open-source project on GitHub. If you tried the check, a short report of what worked or failed will help others decide whether it fits their setup.
 
 ## 中文
 
