@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skydive for Windows"
+  short_description: "Check a Skydive connection error on a Windows laptop"
+  default_prompt: "Use $skydive-windows to check why Skydive cannot connect on my Windows laptop. Start read-only and ask before making changes."
