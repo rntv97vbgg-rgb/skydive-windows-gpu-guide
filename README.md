@@ -1,17 +1,38 @@
-# "Couldn't connect to Skydive" on Windows? Check your laptop's GPU
+# Skydive on Windows — "Couldn't load saved tasks" and "Couldn't connect to Skydive"
 
 [English](#english) · [中文](#中文) · [English-only Markdown](Skydive-Windows-EN.md) · [Codex skill](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows) · [Ask a public question][ask-en] · [公开提问][ask-zh]
 
 ## English
 
-**Chat works, but Skydive fails the moment you ask it to control your PC?** On my laptop, the built-in screen used AMD graphics while Skydive ran on NVIDIA. After I changed the app graphics preferences, Skydive opened Notepad and typed `7359`. Switching back to the defaults brought the error back.
+**I saw both errors on the same laptop, one after the other.** When saved tasks finally loaded, I still couldn't get Skydive to control the computer. The wording next to **Retry** told me which problem I was testing.
 
-**Before changing anything**, try the Notepad task on your current version. If it works, stop here. This is a free community workaround for one Windows laptop setup. Other failures can look identical.
+### Check the message beside Retry
 
-### Start here
+| Message | When I saw it | What worked on my laptop |
+| --- | --- | --- |
+| `Couldn't load saved tasks` | Opening the task list | I backed up and narrowed an overly broad Windows permission, then clicked Retry. |
+| `Couldn't connect to Skydive` | Submitting a computer-control task | I matched the app graphics preferences to the GPU driving the built-in screen, then reopened both apps. |
+
+### 1. Saved tasks wouldn't load
+
+**First try the latest available app update, reopen the app and click Retry.** The [reporter of #69243](https://github.com/openai/codex/issues/69243#issuecomment-7867760396) restored their original permissions before testing `26.1215.5372.0` and could load tasks on that build. I haven't repeated that rollback on my own machine.
+
+On my earlier build, an `Everyone` entry granted **Full control** along the path to Skydive's task storage. After backing up the original permissions, I reduced that existing entry to **Modify** on five directories along that path and kept access for my account, SYSTEM and Administrators. I clicked **Retry** and the saved-tasks warning disappeared. I didn't delete the database. Don't add an Everyone entry or grant Modify to reproduce this.
+
+That was specific to my Windows profile. If updating doesn't help, ask an administrator to inspect the effective permissions and inheritance first. The presence of `Everyone` alone proves nothing. Don't reset profile permissions, apply recursive changes or delete task data. **If this is your only error, stop here.** The GPU test and Codex skill below address the second error.
+
+### 2. Skydive couldn't connect
+
+Chat still worked. Changing network settings hadn't cleared this error. My built-in display was connected to AMD integrated graphics while Skydive ran on NVIDIA. Setting a preference for `Skydive.exe` alone didn't move it. I selected **Power saving (AMD)** for ChatGPT and Skydive, including their packaged app IDs, then fully quit and reopened both.
+
+On `26.1215.5372.0`, Skydive opened Notepad and typed `7359`. Returning to default GPU selection brought the error back. I changed several preferences together, so I can't say that every one was required.
+
+**Try that Notepad task before changing anything.** If Skydive already performs it, there's nothing to fix. The steps below are for a laptop using its built-in screen only. Other failures can look identical.
+
+### Free checks for the connection error
 
 - **Have Codex?** Paste the [read-only check](#1-check-without-changing-settings) below. No installation needed.
-- **Prefer to do it yourself?** Start with the [error message](#check-the-message-beside-retry). The test includes rollback steps.
+- **Prefer to do it yourself?** [Test one change at a time](#2-test-one-change-at-a-time) and keep the rollback steps handy.
 - **Want to reuse the check?** Review the [English Codex skill](https://github.com/rntv97vbgg-rgb/skydive-windows-gpu-guide/tree/main/.agents/skills/skydive-windows) and use the two prompts below.
 - **Still stuck after the free check?** [Ask a public question][ask-en] for free. Optional one-on-one text guidance is US$9.90 for one Windows PC, up to 20 minutes. Please keep personal and payment details out of public issues.
 
@@ -30,13 +51,6 @@ $skydive-windows Check why Skydive won't connect. Start read-only. Show me which
 ```
 
 The skill contains instructions and a suggested prompt. It can guide you through a reversible test. It has no installer executable and needs no account credentials for diagnosis. [How Codex discovers skills](https://developers.openai.com/codex/skills/)
-
-### Check the message beside Retry
-
-| Message | What to do |
-| --- | --- |
-| `Couldn't connect to Skydive` | If it occurs when submitting a task on Windows, check the GPU assignment below. Other causes are possible. |
-| `Couldn't load saved tasks` | Retry once. If the message persists, stop here. Leave the task database and folder permissions alone. |
 
 This guide assumes an available Skydive feature, remaining usage allowance and a single built-in display. It doesn't cover external or virtual displays, multiple monitors or remote desktop sessions. Leave your displays and drivers enabled.
 
@@ -90,16 +104,28 @@ This is my first open-source project on GitHub. If you tried the check, a short 
 
 ## 中文
 
-**这是我在 GitHub 上的第一个开源作品。** 我想把自己踩过的坑讲清楚。如果你也能正常聊天，却一让 Skydive 操作电脑就报错，可以先花几分钟做一次只读检查。
-
-我的笔记本内屏由 AMD 核显驱动，Skydive 却在用 NVIDIA 独显。只给 `Skydive.exe` 设为节能没解决。后来我调整了 ChatGPT 和 Skydive 的应用图形偏好，让它们使用驱动内屏的显卡，完全退出再重开，Skydive 终于能打开记事本并输入 `7359`。
+**我的电脑先后出现了两种报错。** 任务列表恢复后，提交控制指令又报错了。排查时先看 **Retry** 左边的英文。
 
 ### 先看 Retry 左边的英文
 
-| 屏幕上的提示 | 下一步 |
-| --- | --- |
-| `Couldn't connect to Skydive` | 如果在 Windows 上提交任务时出现，继续核对显卡。这个提示也可能有其他原因。 |
-| `Couldn't load saved tasks` | 已保存的任务加载失败。重试一次，仍是这句就到此为止。不要删任务库、改目录权限或运行数据库命令。 |
+| 屏幕上的提示 | 我在什么时候看到 | 我这台电脑上有效的处理 |
+| --- | --- | --- |
+| `Couldn't load saved tasks` | 打开已保存的任务时 | 备份并收紧了过宽的目录权限，再点 Retry。 |
+| `Couldn't connect to Skydive` | 提交控制电脑的指令时 | 调整应用的显卡偏好，让它们使用驱动内屏的显卡，再完全退出重开。 |
+
+### 第一个问题，已保存的任务加载失败
+
+**建议先检查更新，完全退出重开后点 Retry。** [#69243 的报告者](https://github.com/openai/codex/issues/69243#issuecomment-7867760396) 在恢复原权限后测试了 `26.1215.5372.0`，任务可以正常加载。我自己的电脑没有做这项权限回退测试。
+
+我当时使用的旧版本中，通往 Skydive 任务库的目录上有一条 `Everyone`（所有人）完全控制权限。我先备份原权限，再只在这条路径的五级目录上把已有的这项权限从“完全控制”收紧到“修改”，保留本人、SYSTEM 和管理员的访问权限。点 **Retry** 后，任务加载报错消失了，任务数据库也保留了下来。请勿为了复现而新增 Everyone 或授予修改权限。
+
+这是我这台电脑的具体情况。更新后仍报错，建议先让管理员只读核对实际权限和继承来源。仅凭出现 `Everyone` 无法判断原因。不要重置整个用户目录的权限、递归修改子目录或删除任务数据。**如果只有这条报错，先停在这里。下面的显卡测试和 Codex Skill 针对第二个问题。**
+
+### 第二个问题，提交任务时连不上 Skydive
+
+我能正常聊天，但换过网络设置后，电脑控制依然失败。笔记本内屏由 AMD 核显驱动，Skydive 却在用 NVIDIA 独显。只给 `Skydive.exe` 设置节能偏好没有解决。我把 ChatGPT 和 Skydive 的图形偏好都调到**节能（AMD）**，包括打包应用 ID，完全退出再重新打开。
+
+更新到 `26.1215.5372.0` 后，Skydive 能打开记事本并输入 `7359`。恢复默认选卡后，同样的连接错误又出现了。我当时同时改了多项设置，无法断定每一项都必须改。建议先让 Skydive 自己做一次记事本测试，能用就不用再调整。
 
 没有功能入口、额度已用尽，或者正在使用外接屏、多屏、虚拟屏、远程桌面时，先别照搬本例。无需关闭屏幕、禁用独显或安装新驱动。
 
@@ -137,6 +163,8 @@ This is my first open-source project on GitHub. If you tried the check, a short 
 ```
 
 ### 我的对照结果
+
+这是我在 GitHub 上的第一个开源作品。欢迎分享成功和失败的情况，帮助大家判断哪些电脑适用。
 
 Windows 10 19045，Ryzen 9 5900HX，AMD Radeon 核显与 RTX 3060 Laptop，笔记本内屏。以下对照都在同一台电脑上完成。
 
