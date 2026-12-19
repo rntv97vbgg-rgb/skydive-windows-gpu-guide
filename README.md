@@ -1,0 +1,150 @@
+# Windows 版 Skydive 连不上？ / Skydive on Windows
+
+[中文](#中文) · [English](#english)
+
+> `Couldn't connect to Skydive` · Windows 10/11 · 笔记本内屏 / Built-in laptop display  
+> 个人实测，非官方指南。Independent community guide.
+
+## 中文
+
+**这是我在 GitHub 上的第一个开源作品。** 我想把自己踩过的坑讲清楚。如果你也能正常聊天，却一让 Skydive 操作电脑就报错，可以先花几分钟做一次只读检查。
+
+我的笔记本内屏由 AMD 核显驱动，Skydive 却在用 NVIDIA 独显。只给 `Skydive.exe` 设为节能没解决。后来我调整了 ChatGPT 和 Skydive 的应用图形偏好，让它们使用驱动内屏的显卡，完全退出再重开，Skydive 终于能打开记事本并输入 `7359`。
+
+### 先看 Retry 左边的英文
+
+| 屏幕上的提示 | 下一步 |
+| --- | --- |
+| `Couldn't connect to Skydive` | 如果在 Windows 上提交任务时出现，继续核对显卡。这个提示也可能有其他原因。 |
+| `Couldn't load saved tasks` | 已保存的任务加载失败。重试一次，仍是这句就到此为止。不要删任务库、改目录权限或运行数据库命令。 |
+
+没有功能入口、额度已用尽，或者正在使用外接屏、多屏、虚拟屏、远程桌面时，先别照搬本例。无需关闭屏幕、禁用独显或安装新驱动。
+
+### 第一步，先只读检查
+
+在 Windows 中搜索“高级显示”，查看内置屏幕连接的显卡。打开任务管理器，在“详细信息”中显示“GPU 引擎”列。自己提交一次任务，观察 `Skydive.exe` 及 ChatGPT 图形进程，再到“性能”页把 GPU 编号对上显卡名称。进程空闲时这一列可能是空白，不能据此下结论。
+
+也可以将下面一段复制给有本机检查权限的 Codex。
+
+```text
+我在 Windows 上提交 Skydive 任务后看到 Couldn't connect to Skydive。请先只读检查。
+1. 核实当前客户端版本、应用 ID 和实际显示器布局。
+2. 在我复现时，核对内屏连接的 GPU、Windows 节能选项指向的 GPU，以及 Skydive.exe 和 ChatGPT 图形进程实际使用的 GPU。把实际运行证据与偏好设置分开说明。
+3. 比较 Skydive.exe 路径与打包应用 ID 各自的偏好。不要根据 GPU 编号、显存占用或设置项单独推断。
+4. 给出证据、未知项、最小可逆方案和具体撤销方式。先停下来等我确认，不修改设置。
+不要打开任务或聊天内容、读取凭证、下载脚本、上传日志、结束进程或改变网络、权限、驱动及显示器状态。
+```
+
+### 第二步，只在条件匹配时测试
+
+**继续的条件**是只用自带屏幕，内屏由核显驱动，Skydive 实际运行在独显上，Windows 的节能选项又明确指向这块核显。已经在同一块显卡上、无法确认实际用卡或无法恢复原设置时，先停下。
+
+1. **保存工作，记录原值。** 记下客户端版本、每个要调整的应用及原来的图形偏好，包括原来没有自定义项的情况。
+2. **先试一个应用。** 在 Windows 设置里搜索“图形设置”，如果能单独选择 Skydive，选择“选项”里与内屏对应的 GPU，保存。一次只改一项。
+3. **核对应用身份。** 商店版的程序路径和打包应用 ID 可能分别有偏好。我这台的应用 ID 是 `OpenAI.Codex_2p2nqsd0c76g0!Skydive`。若只看到 exe，或改后实际用卡没变，先核对本机包清单。下方有给 Codex 的第二段指令。
+4. **退出、重开、验收。** 保存工作后从托盘完全退出相关应用，重开 ChatGPT 并启动 Skydive。重新查实际用卡。收起私人窗口，让 **Skydive 自己** 执行“打开记事本，输入 7359，不保存”。能正常聊天、偏好已经写入、Codex 代打都不算通过。
+5. **撤回。** 如果失败或不想保留，恢复先前记录的选择。只撤回本次新增项，不要清空其他偏好。若应用已升级或值已被别人修改，停下核对。重开后复查。默认值未必是你的原值。
+
+如果界面只能选 exe，可在第一步有证据后，把这段也交给本机 Codex。先让它列出方案，确认无误后再授权。
+
+```text
+核对当前用户安装包的清单，找出实际的 Skydive 打包应用 ID。请先展示仅针对该 ID 的备份、变更、复测和撤销方案，等我明确同意再写入。
+只有上述显卡条件全部符合才继续。针对当前用户的 DirectX UserGpuPreferences，备份该 ID 对应项的存在状态、类型和完整原值，保存到本机并回读。保留其他字段，仅把该项的 GpuPreference 设为 1。不要覆盖未知格式，不改其他应用。若原来无此值，撤销时仅删除本次新增值。发生冲突、备份失败、包身份不明或权限不足就停止。
+写入后核对结果，告诉我重开后的复测和恢复步骤。不要替我做记事本验收。
+```
+
+### 我的对照结果
+
+Windows 10 19045，Ryzen 9 5900HX，AMD Radeon 核显与 RTX 3060 Laptop，笔记本内屏。以下对照都在同一台电脑上完成。
+
+| 客户端 | 实测情况 |
+| --- | --- |
+| `26.1215.4371.0` | 仅调整 Skydive.exe 没解决。调整多个应用偏好并重开后，恢复电脑控制。 |
+| `26.1215.5372.0` | 调整后的配置能完成记事本任务。换回默认选卡后，连接报错再次出现。 |
+
+我当时一起处理了 ChatGPT 和 Skydive 的程序路径、包族及两个应用 ID，没有逐个隔离变量。**这不能证明每个人都必须修改全部五项。** 其他用户报告只改 Skydive 应用 ID 就成功了，因此建议先做改动最少的测试。这个结果也不能证明所有报错都源于屏幕捕获、编码器或网络。
+
+如果你愿意跟进，只需提供系统和客户端版本、显示器布局、实际使用的 GPU 及记事本结果。请勿公开账号、完整路径、聊天或日志。
+
+## English
+
+**This is my first open-source project on GitHub.** Chat worked on my laptop, but as soon as I asked Skydive to control it, I got `Couldn't connect to Skydive`. My AMD integrated GPU drove the built-in screen while Skydive ran on the NVIDIA GPU. Changing the preference for `Skydive.exe` alone didn't help. After I aligned several ChatGPT and Skydive graphics preferences with the display GPU and reopened both apps, Skydive could open Notepad and type `7359`.
+
+### Check the message beside Retry
+
+| Message | What to do |
+| --- | --- |
+| `Couldn't connect to Skydive` | If it occurs when submitting a task on Windows, check the GPU assignment below. Other causes are possible. |
+| `Couldn't load saved tasks` | Retry once. If the message persists, stop here. Leave the task database and folder permissions alone. |
+
+This guide assumes an available Skydive feature, remaining usage allowance and a single built-in display. It doesn't cover external or virtual displays, multiple monitors or remote desktop sessions. Leave your displays and drivers enabled.
+
+### 1. Check without changing settings
+
+Search Windows Settings for **Advanced display** and identify the GPU connected to your internal panel. In Task Manager, show the **GPU engine** column under **Details**. While submitting a task, check `Skydive.exe` and the ChatGPT graphics processes. Map the GPU numbers to names on the **Performance** tab. An empty reading while a process is idle is inconclusive.
+
+If you use Codex with access to your own PC, you can paste this prompt.
+
+```text
+Skydive shows "Couldn't connect to Skydive" after I submit a task on Windows. Start with a read-only check.
+1. Verify the app version, packaged app ID and active display layout.
+2. While I reproduce the error, identify the built-in display's GPU, the GPU Windows labels Power saving, and the GPUs actually used by Skydive.exe and ChatGPT's graphics processes. Distinguish runtime evidence from preferences.
+3. Compare the preferences for the Skydive.exe path and the packaged app ID. GPU numbers, memory usage or saved preferences alone are insufficient.
+4. Report the evidence, unknowns, smallest reversible change and exact rollback steps. Stop for confirmation before changing anything.
+Do not open task or chat content, read credentials, download scripts, upload logs, end processes, or change networking, permissions, drivers or displays.
+```
+
+### 2. Test one change at a time
+
+Proceed only if the built-in display runs on the integrated GPU, Skydive actually runs on the discrete GPU, and **Power saving** identifies that same integrated GPU. Stop if the adapters already match, you can't confirm them, or you can't restore the previous configuration.
+
+1. **Save your work.** Record the app version and the exact prior preference for each app you plan to test, including whether a custom preference existed.
+2. **Try Skydive alone first.** Search Windows Settings for **Graphics settings**. If you can select Skydive separately, open **Options**, select the GPU driving the built-in display and save.
+3. **Check the app identity.** A Store app can have different preferences for the executable path and packaged app ID. Mine was `OpenAI.Codex_2p2nqsd0c76g0!Skydive`. If only the executable is listed, or the runtime GPU did not change, verify your local package manifest before proceeding.
+4. **Reopen and verify.** Fully quit the affected apps, including tray instances, then reopen ChatGPT and launch Skydive. Check the runtime GPU again. Hide private windows and give **Skydive itself** the task “Open Notepad, type 7359, and don't save.” Only count success if Skydive performs the task.
+5. **Roll back** if the test fails or you don't want to keep the change. Restore each previous setting. Remove only entries you created. If the package was updated or someone else changed a value, stop and check first. Reopen and verify. The system default might differ from your original setting.
+
+If the UI only lists the executable, this optional second prompt asks Codex for a targeted plan.
+
+```text
+Verify the actual Skydive packaged app ID in the current user's installed package manifest. Show a plan to back up, change, retest and restore only that ID. Wait for my explicit approval before writing.
+Proceed only if all GPU conditions above hold. In the current user's DirectX UserGpuPreferences, back up that value's existence, type and full original data locally and verify the backup. Preserve unrelated fields. Set only GpuPreference to 1 for that ID. Do not overwrite unknown formats or change other apps. If no value existed, remove only the new value on rollback. Stop on conflicts, backup failure, uncertain package identity or insufficient permissions.
+Verify the write and give me retest and rollback steps for after restart. Leave the Notepad test to me.
+```
+
+### What I tested
+
+Windows 10 build 19045, Ryzen 9 5900HX with AMD Radeon graphics, RTX 3060 Laptop GPU and the built-in panel.
+
+| Client package | Result on the same laptop |
+| --- | --- |
+| `26.1215.4371.0` | Changing the Skydive.exe preference alone didn't help. Control worked after I changed several app preferences and reopened the apps. |
+| `26.1215.5372.0` | The adjusted configuration passed the Notepad test. Returning to default GPU selection reproduced the connection error. |
+
+I changed both executable preferences, the package family preference and both app ID preferences together. I didn't isolate each of the five entries. Other users reported success with the Skydive app ID alone, which is why I suggest testing that smaller change first. The experiment doesn't identify the exact stage that failed inside Skydive.
+
+To share results, include only your OS and app versions, display setup, observed GPU changes and Notepad outcome. Omit account details, full paths, chat history and raw logs.
+
+## 参考与致谢 / References
+
+- [Intel UHD + GTX 1660 Ti · Windows 10](https://github.com/openai/codex/issues/68518#issuecomment-7866106106)
+- [AMD Radeon + RTX 3070 · Windows 11](https://github.com/openai/codex/issues/69354#issuecomment-7866311007)
+- [Microsoft Learn · IDXGIOutput1::DuplicateOutput](https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutput1-duplicateoutput)
+
+感谢两位社区用户分享对照结果。微软文档说明了一种桌面捕获接口的适配器要求，不能据此认定 Skydive 内部使用了哪种接口。
+
+Thanks to both community contributors. The Microsoft reference explains one desktop capture API's adapter requirement. It doesn't establish which API Skydive used during the failure.
+
+[单文件 Gist / Single-file Gist](https://gist.github.com/rntv97vbgg-rgb/a141a3aa9eb3c8c426089a0181a96b58)
+
+## 可选指导 / Optional help
+
+技术方案、检查指令和恢复方法全部免费。如果你看完仍不确定下一步怎么做，我也提供 **人民币 2.99 元的一对一文字指导**，陪你按步骤核对这次排查。你自己操作，无需提供账号、密码、验证码或远程控制权。费用仅针对我的指导时间，不保证特定结果。
+
+The full guide, prompts and rollback instructions are free. If you get stuck, I also offer an optional **CNY 2.99 one-on-one text walkthrough** for this check. You stay in control of your computer. No passwords, verification codes or remote access are needed. The fee covers my time, with no guarantee of a particular outcome.
+
+## 许可 / License
+
+原创指南与提示词采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。转载或改编请署名、提供许可链接并说明改动。外部链接的内容归原作者所有。
+
+The original guide and prompts are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit the author, link the license and indicate changes. Linked material belongs to its respective authors.
